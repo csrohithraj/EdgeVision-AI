@@ -11,6 +11,7 @@ This repository contains the Python inference scripts and model files. It is sep
 - YOLO26n lightweight object detection.
 - ExecuTorch runtime for exported `.pte` model inference.
 - Image detection with bounding boxes and labels.
+- Detection of 80 object classes from the COCO dataset.
 - People and vehicle counting.
 - Live webcam detection with FPS display.
 - Direct inference testing.
@@ -18,10 +19,21 @@ This repository contains the Python inference scripts and model files. It is sep
 
 ## Supported Object Classes
 
+The pretrained YOLO26n model supports **80 object classes** from the COCO dataset.
+
 | Category | Classes |
 |---|---|
 | People | Person |
-| Vehicles | Bicycle, Car, Motorcycle, Bus, Train, Truck |
+| Vehicles | Bicycle, Car, Motorcycle, Airplane, Bus, Train, Truck, Boat |
+| Road Objects | Traffic Light, Fire Hydrant, Stop Sign, Parking Meter, Bench |
+| Animals | Bird, Cat, Dog, Horse, Sheep, Cow, Elephant, Bear, Zebra, Giraffe |
+| Accessories | Backpack, Umbrella, Handbag, Tie, Suitcase |
+| Sports | Frisbee, Skis, Snowboard, Sports Ball, Kite, Baseball Bat, Baseball Glove, Skateboard, Surfboard, Tennis Racket |
+| Kitchen & Food | Bottle, Wine Glass, Cup, Fork, Knife, Spoon, Bowl, Banana, Apple, Sandwich, Orange, Broccoli, Carrot, Hot Dog, Pizza, Donut, Cake |
+| Furniture & Household | Chair, Couch, Potted Plant, Bed, Dining Table, Toilet, TV, Laptop, Mouse, Remote, Keyboard, Cell Phone, Microwave, Oven, Toaster, Sink, Refrigerator |
+| Other Objects | Book, Clock, Vase, Scissors, Teddy Bear, Hair Drier, Toothbrush |
+
+**Note:** These are the classes available in the pretrained COCO model. Actual detection depends on object visibility, image quality, and model performance.
 
 ## Project Structure
 
@@ -53,14 +65,14 @@ Install compatible PyTorch and ExecuTorch builds for your operating system and P
 
 ## Installation
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/csrohithraj/EdgeVision-AI.git
 cd EdgeVision-AI
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 Windows CMD:
 
@@ -74,7 +86,7 @@ Activate it:
 venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 Install compatible PyTorch and ExecuTorch builds first.
 
@@ -103,6 +115,7 @@ python edgevision_detect.py "signal image.jpg"
 ```
 
 The script:
+
 - Loads the input image.
 - Runs YOLO26n through ExecuTorch.
 - Draws detection boxes and labels.
@@ -118,6 +131,7 @@ python edgevision_webcam.py
 ```
 
 The webcam script:
+
 - Opens camera index 0.
 - Runs live object detection.
 - Displays people and vehicle counts.
@@ -126,6 +140,8 @@ The webcam script:
 Press **Q** in the detection window to stop.
 
 ## Sample Test Image
+
+The following image is included in the repository and can be used to test object detection.
 
 ![Traffic image used for object detection](signal%20image.jpg)
 
@@ -136,6 +152,14 @@ Press **Q** in the detection window to stop.
 | `yolo26n.pt` | YOLO26n model checkpoint |
 | `model.pte` | Exported ExecuTorch model |
 | `metadata.yaml` | Model metadata |
+
+## Technologies Used
+
+- **Python** – Main programming language.
+- **YOLO26n** – Object detection model.
+- **ExecuTorch** – Edge inference runtime.
+- **PyTorch** – Machine learning framework.
+- **OpenCV** – Image and webcam processing.
 
 ## Troubleshooting
 
