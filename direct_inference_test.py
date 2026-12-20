@@ -1,20 +1,36 @@
 
+import argparse
 import cv2
 import torch
 import numpy as np
 from pathlib import Path
 from executorch.runtime import Runtime
 
+# Command-line image input
+parser = argparse.ArgumentParser(
+    description="Test direct ExecuTorch inference on an image."
+)
+parser.add_argument(
+    "image",
+    nargs="?",
+    default="bus.jpg",
+    help="Path to the input image (default: bus.jpg)"
+)
+args = parser.parse_args()
+IMAGE_PATH = Path(args.image)
+
 # Configuration
 MODEL_PATH = Path("yolo26n_executorch_model/model.pte")
-IMAGE_PATH = "bus.jpg"
 IMAGE_SIZE = 640
 
 # Load image
-image = cv2.imread(IMAGE_PATH)
+if not IMAGE_PATH.is_file():
+    raise FileNotFoundError(f"Image file not found: {IMAGE_PATH}")
+
+image = cv2.imread(str(IMAGE_PATH))
 
 if image is None:
-    raise FileNotFoundError(f"Could not read {IMAGE_PATH}")
+    raise ValueError(f"Could not read image file: {IMAGE_PATH}")
 
 original_height, original_width = image.shape[:2]
 
@@ -52,6 +68,7 @@ rgb = np.ascontiguousarray(rgb.transpose(2, 0, 1))
 input_tensor = torch.from_numpy(rgb).float()
 input_tensor = (input_tensor / 255.0).unsqueeze(0)
 
+print("Input image:", IMAGE_PATH)
 print("Input tensor shape:", input_tensor.shape)
 
 # Load model directly through ExecuTorch
