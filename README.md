@@ -27,10 +27,17 @@ inference using lightweight deep learning models.
 ## 📁 Project Structure
 
 EdgeVision-AI/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+│
 ├── direct_inference_test.py
 ├── edgevision_detect.py
 ├── edgevision_webcam.py
+│
 ├── yolo26n.pt
+│
 └── yolo26n_executorch_model/
     ├── metadata.yaml
     └── model.pte
