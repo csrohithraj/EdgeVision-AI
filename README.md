@@ -66,3 +66,31 @@ GitHub: https://github.com/csrohithraj
 
 ⭐ If you find this project interesting,
 consider giving the repository a star!
+
+
+## Running the Project
+
+### Requirements
+- Python
+- PyTorch
+- ExecuTorch
+- OpenCV
+- NumPy
+
+### Model Files
+The exported ExecuTorch model is stored in:
+
+`yolo26n_executorch_model/model.pte`
+
+### Image Detection
+The image detection scripts expect an image named `bus.jpg` in the project root.
+
+Add your own test image and name it `bus.jpg` before running those scripts.
+
+### Webcam Detection
+Connect a webcam and run:
+
+`python edgevision_webcam.py`
+
+The webcam script uses camera index 0 by default.
+
