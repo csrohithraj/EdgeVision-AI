@@ -1,13 +1,26 @@
 
+import argparse
 import cv2
 import torch
 import numpy as np
 from pathlib import Path
 from executorch.runtime import Runtime
 
+# Command-line image input
+parser = argparse.ArgumentParser(
+    description="Run EdgeVision object detection on an image."
+)
+parser.add_argument(
+    "image",
+    nargs="?",
+    default="bus.jpg",
+    help="Path to the input image (default: bus.jpg)"
+)
+args = parser.parse_args()
+IMAGE_PATH = Path(args.image)
+
 # Configuration
 MODEL_PATH = Path("yolo26n_executorch_model/model.pte")
-IMAGE_PATH = "bus.jpg"
 IMG_SIZE = 640
 CONF_THRESHOLD = 0.25
 NMS_THRESHOLD = 0.45
@@ -25,11 +38,14 @@ NAMES = {
 
 VEHICLE_IDS = {1, 2, 3, 5, 6, 7}
 
-# Load and preprocess image
-image = cv2.imread(IMAGE_PATH)
+# Load image
+if not IMAGE_PATH.is_file():
+    raise FileNotFoundError(f"Image file not found: {IMAGE_PATH}")
+
+image = cv2.imread(str(IMAGE_PATH))
 
 if image is None:
-    raise FileNotFoundError(IMAGE_PATH)
+    raise ValueError(f"Could not read image file: {IMAGE_PATH}")
 
 h, w = image.shape[:2]
 
@@ -64,14 +80,11 @@ print("Running direct ExecuTorch inference...")
 outputs = forward.execute((tensor,))
 raw = outputs[0].detach().cpu().numpy()[0]
 
-# Expected output: [84, 8400]
 predictions = raw.T
-
 detections = []
 
 # Decode boxes and class scores
 for prediction in predictions:
-
     cx, cy, bw, bh = prediction[:4]
 
     scores = prediction[4:]
@@ -83,7 +96,6 @@ for prediction in predictions:
 
     x1 = cx - bw / 2
     y1 = cy - bh / 2
-
     x2 = cx + bw / 2
     y2 = cy + bh / 2
 
@@ -97,7 +109,6 @@ for prediction in predictions:
 final_detections = []
 
 for class_id in set(d["class_id"] for d in detections):
-
     class_detections = [
         d for d in detections if d["class_id"] == class_id
     ]
@@ -126,7 +137,6 @@ person_count = 0
 vehicle_count = 0
 
 for detection in final_detections:
-
     class_id = detection["class_id"]
 
     if class_id not in NAMES:
@@ -134,7 +144,6 @@ for detection in final_detections:
 
     x1, y1, x2, y2 = detection["box"]
 
-    # Undo letterbox preprocessing
     x1 = int((x1 - left) / scale)
     x2 = int((x2 - left) / scale)
     y1 = int((y1 - top) / scale)
@@ -174,8 +183,8 @@ cv2.putText(
 )
 
 # Save result
-output_path = "edgevision_result.jpg"
-cv2.imwrite(output_path, image)
+output_path = Path("edgevision_result.jpg")
+cv2.imwrite(str(output_path), image)
 
 print("\nDETECTION RESULTS")
 print("-----------------")
