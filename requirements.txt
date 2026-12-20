@@ -1,0 +1,10 @@
+
+# Python dependencies for EdgeVision AI
+
+numpy
+opencv-python
+
+# PyTorch and ExecuTorch are required for .pte model inference.
+# Install compatible builds for your operating system.
+torch
+executorch
